@@ -2,25 +2,8 @@ import { useMemo, useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { PICTURE_PACKS, PicturePack, PictureItem } from '@/data/picturePacks';
+import { PICTURE_PACKS, PicturePack, buildRounds, Round } from '@/data/picturePacks';
 import { ArrowLeft, Check, X, Trophy, ChevronRight } from 'lucide-react';
-
-const shuffle = <T,>(arr: T[]): T[] => [...arr].sort(() => Math.random() - 0.5);
-
-export const ROUNDS_PER_GAME = 10;
-
-interface Round {
-  item: PictureItem;
-  options: string[];
-}
-
-export const buildRounds = (pack: PicturePack): Round[] =>
-  shuffle(pack.items)
-    .slice(0, ROUNDS_PER_GAME)
-    .map((item) => ({
-      item,
-      options: shuffle([item.answer, ...item.distractors]),
-    }));
 
 const PictureQuiz = () => {
   const [pack, setPack] = useState<PicturePack | null>(null);

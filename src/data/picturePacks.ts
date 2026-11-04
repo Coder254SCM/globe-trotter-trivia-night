@@ -171,3 +171,36 @@ export const PICTURE_PACKS: PicturePack[] = [
 ];
 
 export const getPack = (id: PicturePackId) => PICTURE_PACKS.find((p) => p.id === id);
+
+// ===== Round building =====
+
+export const ROUNDS_PER_GAME = 10;
+
+export interface Round {
+  item: PictureItem;
+  options: string[];
+}
+
+const shuffle = <T,>(arr: T[]): T[] => [...arr].sort(() => Math.random() - 0.5);
+
+/**
+ * Build one game's rounds: every picture, answer and option appears at most
+ * once per game, no matter how the pack data is shuffled.
+ */
+export const buildRounds = (pack: PicturePack): Round[] => {
+  const seenIds = new Set<string>();
+  const seenAnswers = new Set<string>();
+  const uniqueItems = pack.items.filter((item) => {
+    if (seenIds.has(item.id) || seenAnswers.has(item.answer.toLowerCase())) return false;
+    seenIds.add(item.id);
+    seenAnswers.add(item.answer.toLowerCase());
+    return true;
+  });
+
+  return shuffle(uniqueItems)
+    .slice(0, ROUNDS_PER_GAME)
+    .map((item) => ({
+      item,
+      options: shuffle([item.answer, ...item.distractors]),
+    }));
+};
