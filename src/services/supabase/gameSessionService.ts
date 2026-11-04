@@ -1,5 +1,6 @@
 
 import { supabase } from "@/integrations/supabase/client";
+import { dedupeFailedQuestionRows } from "@/utils/quiz/failedQuestionDedup";
 
 export interface GameSession {
   id: string;

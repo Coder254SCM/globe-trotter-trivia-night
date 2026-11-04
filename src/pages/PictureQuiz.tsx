@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { PICTURE_PACKS, PicturePack, buildRounds, ROUNDS_PER_GAME, Round } from '@/data/picturePacks';
+import { PICTURE_PACKS, PicturePack, buildRounds, Round } from '@/data/picturePacks';
 import { ArrowLeft, Check, X, Trophy, ChevronRight } from 'lucide-react';
 
 const PictureQuiz = () => {

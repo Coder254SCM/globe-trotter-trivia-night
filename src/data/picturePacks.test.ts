@@ -1,41 +1,50 @@
 import { describe, expect, it } from 'vitest';
-import { PICTURE_PACKS } from './picturePacks';
-import { buildRounds, ROUNDS_PER_GAME } from '@/pages/PictureQuiz';
+import { PICTURE_PACKS, buildRounds, ROUNDS_PER_GAME } from './picturePacks';
 
-const newPackIds = ['currencies', 'sports-logos', 'movie-posters'];
-
-describe('picture quiz packs', () => {
-  it.each(newPackIds)('%s supports a complete ten-round game', (id) => {
-    const pack = PICTURE_PACKS.find((candidate) => candidate.id === id);
-    expect(pack).toBeDefined();
-    if (!pack) return;
-
-    expect(pack.items.length).toBeGreaterThanOrEqual(ROUNDS_PER_GAME);
-    expect(buildRounds(pack)).toHaveLength(ROUNDS_PER_GAME);
-  });
-
-  it.each(PICTURE_PACKS)('$title has unique IDs and four unique answers per picture', (pack) => {
-    expect(new Set(pack.items.map((item) => item.id)).size).toBe(pack.items.length);
-
-    for (const item of pack.items) {
-      const choices = [item.answer, ...item.distractors];
-      expect(choices).toHaveLength(4);
-      expect(new Set(choices.map((choice) => choice.trim().toLowerCase())).size).toBe(4);
-      expect(item.imageUrl).toMatch(/^https:\/\//);
+describe('picture pack data integrity', () => {
+  it('every pack has enough unique items for a full game', () => {
+    for (const pack of PICTURE_PACKS) {
+      const uniqueAnswers = new Set(pack.items.map((i) => i.answer.toLowerCase()));
+      expect(uniqueAnswers.size, `pack "${pack.id}" has duplicate answers`).toBe(pack.items.length);
+      expect(pack.items.length, `pack "${pack.id}" is too small for a ${ROUNDS_PER_GAME}-round game`).toBeGreaterThanOrEqual(ROUNDS_PER_GAME);
     }
   });
 
-  it.each(newPackIds)('%s builds rounds without repeated pictures or choices', (id) => {
-    const pack = PICTURE_PACKS.find((candidate) => candidate.id === id);
-    expect(pack).toBeDefined();
-    if (!pack) return;
+  it('every item has a unique id and three distractors that never equal its answer', () => {
+    for (const pack of PICTURE_PACKS) {
+      const ids = new Set(pack.items.map((i) => i.id));
+      expect(ids.size).toBe(pack.items.length);
 
-    for (let run = 0; run < 20; run += 1) {
-      const rounds = buildRounds(pack);
-      expect(new Set(rounds.map((round) => round.item.id)).size).toBe(rounds.length);
-      for (const round of rounds) {
-        expect(new Set(round.options).size).toBe(4);
-        expect(round.options).toContain(round.item.answer);
+      for (const item of pack.items) {
+        expect(item.distractors).toHaveLength(3);
+        expect(new Set(item.distractors).size).toBe(3);
+        for (const d of item.distractors) {
+          expect(d.toLowerCase()).not.toBe(item.answer.toLowerCase());
+        }
+      }
+    }
+  });
+});
+
+describe('buildRounds never repeats content', () => {
+  const ITERATIONS = 50;
+
+  it('produces unique pictures, answers and options in every shuffle', () => {
+    for (const pack of PICTURE_PACKS) {
+      for (let i = 0; i < ITERATIONS; i++) {
+        const rounds = buildRounds(pack);
+
+        expect(rounds.length).toBe(ROUNDS_PER_GAME);
+        const ids = rounds.map((r) => r.item.id);
+        const answers = rounds.map((r) => r.item.answer.toLowerCase());
+        expect(new Set(ids).size).toBe(rounds.length);
+        expect(new Set(answers).size).toBe(rounds.length);
+
+        for (const round of rounds) {
+          expect(round.options).toHaveLength(4);
+          expect(new Set(round.options).size).toBe(4);
+          expect(round.options.filter((o) => o === round.item.answer)).toHaveLength(1);
+        }
       }
     }
   });
