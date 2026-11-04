@@ -144,12 +144,12 @@ export class GameSessionService {
 
       if (error) throw error;
 
-      return (data || [])
-        .filter(item => item.questions)
-        .map(item => ({
-          ...item.questions,
-          retry_count: item.retry_count
-        }));
+      return dedupeFailedQuestionRows(
+        (data || []).filter(item => item.questions)
+      ).map(item => ({
+        ...item.questions,
+        retry_count: item.retry_count
+      }));
     } catch (error) {
       console.error('Error fetching failed questions:', error);
       return [];
