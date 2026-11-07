@@ -14,6 +14,8 @@
 - [x] Correct database question deduplication when distractors differ and regression-test it (157 tests passed)
 - [x] Activated Apple design skill and applied press feedback, type tracking, reduced-motion/transparency/contrast support
 
+- [x] Repeat-proofing everywhere: picture packs (unique pictures/answers/options), Ultimate Quiz (failed questions stored once, deduped on load); play-tested Peru Medium, Vietnam Hard, Sports Logos, Flags — 0 repeats
+
 ## Backlog
 - Expand each picture pack toward 25+ items
 - Add score persistence for signed-in players on picture quizzes
