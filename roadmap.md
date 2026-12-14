@@ -9,6 +9,9 @@
 - [x] Verified in browser: all images load, answer reveal + scoring work
 
 ## In progress
+- [ ] Add authenticated AI answer explainer using the Lovable AI Gateway; explain only player-submitted questions, never generate quiz questions
+- [ ] Add personal progress history grouped by country and picture pack; persist completed picture scores for signed-in players
+- [ ] Verify owner-only quiz session access and add regression tests for the new features
 - [x] Add Currencies & Banknotes, Sports Team Logos, and Movie Posters picture packs
 - [x] Play-test all three new packs and random country quizzes (South Korea, Burundi, Antigua and Barbuda)
 - [x] Correct database question deduplication when distractors differ and regression-test it (157 tests passed)
