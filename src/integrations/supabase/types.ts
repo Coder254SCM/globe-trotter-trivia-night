@@ -25,6 +25,7 @@ export type Database = {
           requirement_type: string
           requirement_value: number
         }
+        ComputedFields: never
         Insert: {
           badge_color?: string | null
           created_at?: string | null
@@ -70,6 +71,7 @@ export type Database = {
           votes_down: number | null
           votes_up: number | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           correct_answer: string
@@ -140,6 +142,7 @@ export type Database = {
           population: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           area_km2?: number | null
           capital?: string | null
@@ -182,6 +185,7 @@ export type Database = {
           session_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           failed_at?: string | null
           id?: string
@@ -233,6 +237,7 @@ export type Database = {
           requester_id: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           addressee_id: string
@@ -283,6 +288,7 @@ export type Database = {
           status: string | null
           time_per_question: number | null
         }
+        ComputedFields: never
         Insert: {
           country_filter?: string | null
           created_at?: string | null
@@ -322,17 +328,18 @@ export type Database = {
           current_question_index: number | null
           ended_at: string | null
           id: string
-          question_set: Json
+          question_set: NonNullable<Json>
           room_id: string | null
           settings: Json | null
           started_at: string | null
           total_questions: number | null
         }
+        ComputedFields: never
         Insert: {
           current_question_index?: number | null
           ended_at?: string | null
           id?: string
-          question_set?: Json
+          question_set?: NonNullable<Json>
           room_id?: string | null
           settings?: Json | null
           started_at?: string | null
@@ -342,7 +349,7 @@ export type Database = {
           current_question_index?: number | null
           ended_at?: string | null
           id?: string
-          question_set?: Json
+          question_set?: NonNullable<Json>
           room_id?: string | null
           settings?: Json | null
           started_at?: string | null
@@ -369,6 +376,7 @@ export type Database = {
           rank: number | null
           total_score: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -406,15 +414,16 @@ export type Database = {
           period_end: string
           period_start: string
           period_type: string
-          rankings: Json
+          rankings: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
           period_end: string
           period_start: string
           period_type: string
-          rankings: Json
+          rankings: NonNullable<Json>
         }
         Update: {
           created_at?: string | null
@@ -422,7 +431,7 @@ export type Database = {
           period_end?: string
           period_start?: string
           period_type?: string
-          rankings?: Json
+          rankings?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -438,6 +447,7 @@ export type Database = {
           score: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           country_id?: string | null
@@ -493,6 +503,7 @@ export type Database = {
           question_id: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -521,6 +532,7 @@ export type Database = {
           session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           current_position?: number | null
           current_score?: number | null
@@ -570,6 +582,7 @@ export type Database = {
           status: string | null
           time_per_question: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_players?: number | null
@@ -620,6 +633,7 @@ export type Database = {
           session_id: string | null
           submitted_at: string | null
         }
+        ComputedFields: never
         Insert: {
           answer_choice?: string | null
           id?: string
@@ -675,6 +689,7 @@ export type Database = {
           reported_by: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -708,6 +723,7 @@ export type Database = {
           rotation_completed: boolean | null
           rotation_month: string
         }
+        ComputedFields: never
         Insert: {
           country_id: string
           created_at?: string | null
@@ -744,6 +760,7 @@ export type Database = {
           times_asked: number | null
           times_correct: number | null
         }
+        ComputedFields: never
         Insert: {
           average_time_seconds?: number | null
           difficulty_rating?: number | null
@@ -780,6 +797,7 @@ export type Database = {
           user_id: string | null
           vote_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -823,6 +841,7 @@ export type Database = {
           text: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           category: string
@@ -888,6 +907,7 @@ export type Database = {
           text: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           category?: string | null
@@ -943,6 +963,7 @@ export type Database = {
           total_questions: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           challenge_id?: string | null
           completed_at?: string | null
@@ -1017,6 +1038,7 @@ export type Database = {
           player_id: string | null
           room_id: string | null
         }
+        ComputedFields: never
         Insert: {
           current_rank?: number | null
           current_score?: number | null
@@ -1055,6 +1077,7 @@ export type Database = {
           progress: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           earned_at?: string | null
@@ -1096,6 +1119,7 @@ export type Database = {
           total_questions: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           completed_at?: string | null
@@ -1138,6 +1162,7 @@ export type Database = {
           updated_at: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           correct_answers?: number | null
@@ -1181,6 +1206,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1207,6 +1233,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           average_score?: number | null
           current_streak?: number | null
@@ -1248,6 +1275,7 @@ export type Database = {
           week_end: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
