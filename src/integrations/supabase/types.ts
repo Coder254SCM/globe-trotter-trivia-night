@@ -954,6 +954,7 @@ export type Database = {
           country_id: string | null
           difficulty: string | null
           id: string
+          picture_pack_id: string | null
           quiz_type: string | null
           score: number
           session_type: string | null
@@ -971,6 +972,7 @@ export type Database = {
           country_id?: string | null
           difficulty?: string | null
           id?: string
+          picture_pack_id?: string | null
           quiz_type?: string | null
           score: number
           session_type?: string | null
@@ -987,6 +989,7 @@ export type Database = {
           country_id?: string | null
           difficulty?: string | null
           id?: string
+          picture_pack_id?: string | null
           quiz_type?: string | null
           score?: number
           session_type?: string | null
